@@ -2,26 +2,6 @@
    Animations communes : transitions de pages, barre de lecture,
    cartes 3D, compteurs, vidéo en grand, ruban défilant
    ========================================================= */
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:vt-sort .32s cubic-bezier(.4,0,.2,1) both}
-::view-transition-new(root){animation:vt-entre .45s cubic-bezier(.2,.8,.2,1) both}
-::view-transition-old(sif-top),::view-transition-new(sif-top){animation:none}
-.sif-top{view-transition-name:sif-top}
-@keyframes vt-sort{to{opacity:0;transform:translateY(-14px) scale(.985)}}
-@keyframes vt-entre{from{opacity:0;transform:translateY(22px)}}
-
-/* rideau (navigateurs sans transition native) */
-.sif-rideau{position:fixed;inset:0;z-index:2000;pointer-events:none;display:grid;place-items:center;background:linear-gradient(160deg,#0b1145,#121c5f 60%,#1f2690);transform:translateY(100%)}
-.sif-rideau img{width:86px;opacity:0;transform:scale(.8);transition:opacity .2s .1s,transform .3s .1s}
-.sif-rideau.monte{transform:none;transition:transform .38s cubic-bezier(.7,0,.3,1)}
-.sif-rideau.monte img{opacity:1;transform:none}
-.sif-rideau.part{transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.3,1)}
-html.sif-vt .sif-rideau{display:none}
-
-/* entrée de page */
-@keyframes sif-arrivee{from{opacity:0;transform:translateY(16px)}}
-html:not(.sif-vt) main,html:not(.sif-vt) body>section:first-of-type{animation:sif-arrivee .6s cubic-bezier(.2,.8,.2,1) both}
-
 /* barre de lecture */
 .sif-progres{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#d4502a,#ff7a4d);z-index:1100;pointer-events:none}
 
@@ -53,13 +33,68 @@ html:not(.sif-vt) main,html:not(.sif-vt) body>section:first-of-type{animation:si
 /* parallaxe du bandeau */
 .pg-hero .fond{will-change:transform}
 
-/* titre qui se dévoile mot à mot */
-.sif-mots .m{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);animation:sif-mot .7s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes sif-mot{to{opacity:1;transform:none}}
-
 @media (prefers-reduced-motion:reduce){
-  @view-transition{navigation:none}
-  .sif-rideau{display:none}
-  .sif-ruban .piste,.sif-mots .m,html:not(.sif-vt) main{animation:none;opacity:1;transform:none}
+  .sif-ruban .piste{animation:none}
+  .sif-cover,.sif-wipe{display:none!important}
   .sif-3d{transform:none!important}
 }
+
+/* =========== reprises de la maquette (GSAP + ScrollTrigger + Lenis) =========== */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+/* voile de transition : deux panneaux inclinés (sable puis marine) */
+.sif-cover{position:fixed;inset:0;z-index:4000;background:#121c5f}
+html.sif-sans-anim .sif-cover{display:none}
+.sif-wipe{position:fixed;inset:0;z-index:4000;overflow:hidden;pointer-events:none}
+.sif-wipe__p{position:absolute;top:-12%;bottom:-12%;left:-30%;right:-30%;will-change:transform;transform:translateX(-130%) skewX(-12deg)}
+.sif-wipe__p--b{background:#f3c98b}
+.sif-wipe__p--a{background:#121c5f}
+.sif-wipe__logo{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;opacity:0}
+.sif-wipe__logo img{width:110px;height:auto}
+.sif-wipe__logo b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:22px;color:#fff;letter-spacing:.06em;text-transform:uppercase}
+.sif-wipe__line{width:150px;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.sif-wipe__line i{display:block;height:100%;background:#f3c98b;transform:scaleX(0);transform-origin:left}
+/* en-tête : se cache en descendant, réapparaît en remontant */
+.sif-top{transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+.sif-top.is-scrolled{box-shadow:0 8px 30px -12px rgba(0,0,0,.5)}
+.sif-top.is-hidden{transform:translateY(-100%)}
+.sif-top.ouvert{transform:none!important}
+/* titres mot à mot */
+.sif-split .sif-w{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .05em .08em;margin:-.14em -.05em -.08em}
+.sif-split .sif-w>span{display:inline-block;will-change:transform}
+/* photos qui se dévoilent */
+.sif-clip{clip-path:inset(100% 0 0 0)}
+html.sif-sans-anim .sif-clip{clip-path:none!important}
+/* chiffres façon chronomètre */
+.odo{white-space:nowrap}
+.odo__d{position:relative;display:inline-block;line-height:1;clip-path:inset(-.02em 0 -.1em 0)}
+.odo__d>.odo__ph{visibility:hidden}
+.odo__s{position:absolute;left:0;top:0;display:flex;flex-direction:column;will-change:transform}
+.odo__s i{display:block;height:1em;line-height:1;font-style:normal}
+.odo__c{display:inline-block}
+/* chiffres : reflet qui balaie et trait qui se remplit */
+.sif-stat{position:relative;overflow:hidden}
+.sif-stat::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(243,201,139,.18) 50%,transparent 70%);transform:translateX(-100%);pointer-events:none}
+.sif-stat.is-in::before{animation:sif-shine 1.6s cubic-bezier(.16,1,.3,1) .2s}
+@keyframes sif-shine{to{transform:translateX(100%)}}
+/* boutons : effet « touche » de la maquette */
+.btn,.sif-cta{transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s cubic-bezier(.16,1,.3,1),background .3s}
+.btn:hover,.sif-cta:hover{transform:translateY(-3px)}
+.btn:active,.sif-cta:active{transform:translateY(3px)}
+.btn svg{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.btn:hover svg{transform:translateX(4px)}
+/* bouton d'appel collant sur mobile */
+.sif-collant{display:none}
+@media (max-width:900px){
+  .sif-collant{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:950;justify-content:center;transform:translateY(160%);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+  .sif-collant.is-on{transform:none}
+  .sif-collant a{width:100%;justify-content:center;display:flex;align-items:center;gap:10px;padding:15px 20px;border-radius:999px;background:#d4502a;color:#fff;font:700 15px 'DM Sans',Arial,sans-serif;text-decoration:none;box-shadow:0 6px 0 #9e3a1d,0 18px 40px -10px rgba(0,0,0,.5)}
+}
+/* lien « page suivante » */
+.suivant button,.suivant a{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.suivant button:hover,.suivant a:hover{transform:translateX(12px)}
+html.sif-js:not(.sif-pret) body::after{content:"";position:fixed;inset:0;background:#121c5f;z-index:3999}
+/* chronomètre : les colonnes ne doivent pas hériter des styles des cartes */
+.odo span{margin:0!important;padding:0!important;border:0!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important;text-transform:none!important}
+.odo .odo__d,.odo .odo__c{display:inline-block!important}
+.odo .odo__s{display:flex!important;position:absolute!important}
