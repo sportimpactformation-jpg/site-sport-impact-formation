@@ -209,3 +209,13 @@ a.carte:hover{transform:translateY(-5px);box-shadow:0 26px 44px -30px rgba(18,28
 .fd-g{display:flex;justify-content:center;margin-top:22px;position:relative;z-index:3}
 .fd-g2{margin:26px 0 0}
 .g-bande{display:flex;justify-content:center;padding:26px 16px;background:#f4f5fb}
+@media (max-width:700px){
+  .gbadge{gap:8px;padding:6px 12px 6px 8px;border-radius:12px;font-size:11px;box-shadow:0 8px 20px rgba(5,9,40,.3)}
+  .gbadge svg{width:20px;height:20px}
+  .gbadge b{font-size:13px}
+  .gbadge .st{font-size:11px;letter-spacing:0}
+  .hero .ctas{flex-wrap:wrap}
+  .hero .ctas .gbadge{margin:4px 0 0;flex:0 0 auto}
+  .fd-g{margin-top:16px}
+  .g-bande{padding:18px 16px}
+}
