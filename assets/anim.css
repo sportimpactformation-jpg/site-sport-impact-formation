@@ -1,0 +1,65 @@
+/* =========================================================
+   Animations communes : transitions de pages, barre de lecture,
+   cartes 3D, compteurs, vidéo en grand, ruban défilant
+   ========================================================= */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-sort .32s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vt-entre .45s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-old(sif-top),::view-transition-new(sif-top){animation:none}
+.sif-top{view-transition-name:sif-top}
+@keyframes vt-sort{to{opacity:0;transform:translateY(-14px) scale(.985)}}
+@keyframes vt-entre{from{opacity:0;transform:translateY(22px)}}
+
+/* rideau (navigateurs sans transition native) */
+.sif-rideau{position:fixed;inset:0;z-index:2000;pointer-events:none;display:grid;place-items:center;background:linear-gradient(160deg,#0b1145,#121c5f 60%,#1f2690);transform:translateY(100%)}
+.sif-rideau img{width:86px;opacity:0;transform:scale(.8);transition:opacity .2s .1s,transform .3s .1s}
+.sif-rideau.monte{transform:none;transition:transform .38s cubic-bezier(.7,0,.3,1)}
+.sif-rideau.monte img{opacity:1;transform:none}
+.sif-rideau.part{transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.3,1)}
+html.sif-vt .sif-rideau{display:none}
+
+/* entrée de page */
+@keyframes sif-arrivee{from{opacity:0;transform:translateY(16px)}}
+html:not(.sif-vt) main,html:not(.sif-vt) body>section:first-of-type{animation:sif-arrivee .6s cubic-bezier(.2,.8,.2,1) both}
+
+/* barre de lecture */
+.sif-progres{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#d4502a,#ff7a4d);z-index:1100;pointer-events:none}
+
+/* cartes 3D au survol */
+.sif-3d{transform-style:preserve-3d;will-change:transform;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.sif-3d.actif{transition:transform .08s linear,box-shadow .3s}
+.sif-3d .sif-reflet{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(400px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .3s;z-index:3}
+.sif-3d.actif .sif-reflet{opacity:1}
+
+/* boutons aimantés */
+.sif-aimant{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+
+/* vidéo en grand */
+.sif-modale{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:20px;background:rgba(7,11,51,.86);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sif-modale.ouv{opacity:1;visibility:visible}
+.sif-modale .boite{position:relative;width:min(960px,100%);transform:scale(.92) translateY(20px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sif-modale.ouv .boite{transform:none}
+.sif-modale video{width:100%;max-height:80vh;border-radius:18px;background:#000;display:block}
+.sif-modale .leg{color:#fff;font:600 15px 'DM Sans',Arial,sans-serif;margin-top:12px;text-align:center}
+.sif-modale .x{position:absolute;top:-16px;right:-10px;width:46px;height:46px;border-radius:50%;border:0;background:#d4502a;color:#fff;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}
+
+/* ruban défilant */
+.sif-ruban{background:#d4502a;color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:clamp(20px,2.6vw,30px);letter-spacing:.02em}
+.sif-ruban .piste{display:inline-flex;gap:28px;animation:sif-defile 26s linear infinite;padding-right:28px}
+.sif-ruban .piste span:nth-child(even){color:#121c5f}
+.sif-ruban:hover .piste{animation-play-state:paused}
+@keyframes sif-defile{to{transform:translateX(-50%)}}
+
+/* parallaxe du bandeau */
+.pg-hero .fond{will-change:transform}
+
+/* titre qui se dévoile mot à mot */
+.sif-mots .m{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);animation:sif-mot .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes sif-mot{to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  .sif-rideau{display:none}
+  .sif-ruban .piste,.sif-mots .m,html:not(.sif-vt) main{animation:none;opacity:1;transform:none}
+  .sif-3d{transform:none!important}
+}

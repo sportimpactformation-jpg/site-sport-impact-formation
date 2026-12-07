@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team building sportif à Lyon | Sport Impact Formation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700;800&display=block" rel="stylesheet">
+<style>
+/* =========================================================
+   SIF · page d'accueil (bloc « HTML intégré » Wix)
+   Ton chaleureux et posé · aiguillage « Vous êtes… ? »
+   ========================================================= */
+:root{--nuit:#121c5f;--bleu:#3434c8;--orange:#d4502a;--orange-clair:#ff8a63;--creme:#faf6ef;--sable:#f3ece0;--texte:#2a2f55;--gris:#5d6386;--ligne:#e6dfd2;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--creme);overflow-x:hidden;max-width:100%}
+body{font-family:'DM Sans',Arial,Helvetica,sans-serif;color:var(--texte);line-height:1.55;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.w{width:960px;margin:0 auto}
+.d{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:1.02;color:var(--nuit)}
+.or{color:var(--orange)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.eyebrow:before{content:"";width:22px;height:2px;background:var(--orange);border-radius:2px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;padding:15px 24px;border-radius:999px;transition:transform .25s var(--ease),box-shadow .25s,background .25s,color .25s}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}.btn:hover svg{transform:translateX(4px)}
+.b-orange{background:var(--orange);color:#fff;box-shadow:0 14px 30px -14px rgba(212,80,42,.8)}
+.b-nuit{background:var(--nuit);color:#fff}
+.b-ligne{border:2px solid var(--nuit);color:var(--nuit)}
+.b-ligne:hover{background:var(--nuit);color:#fff}
+section{position:relative}
+.sec{padding:72px 0}
+.sec-t{max-width:640px;margin-bottom:30px}
+.sec-t h2{font-size:44px;margin:10px 0 10px}
+.sec-t p{font-size:17px;color:var(--gris)}
+.centre{text-align:center;margin-left:auto;margin-right:auto}
+.centre .eyebrow{justify-content:center}
+
+/* ---------- HERO ---------- */
+.hero{padding:56px 0 64px;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-120px;top:-140px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,99,.22),transparent 65%)}
+.h-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center;position:relative}
+.asso{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--ligne);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;color:var(--nuit)}
+.asso img{width:30px;height:30px;border-radius:50%;object-fit:contain;background:var(--nuit);padding:3px}
+.hero h1{font-size:58px;margin:18px 0 18px}
+.hero .lead{font-size:18.5px;color:var(--gris);max-width:500px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.rassure{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;font-size:14px;color:var(--gris)}
+.rassure span{display:inline-flex;align-items:center;gap:7px}
+.rassure i{width:20px;height:20px;border-radius:50%;background:#e9f3ea;display:grid;place-items:center}
+.rassure i:after{content:"";width:8px;height:4px;border:solid #2f8a46;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.h-photo{position:relative}
+.h-photo .cadre{position:relative;border-radius:30px 30px 30px 120px;overflow:hidden;aspect-ratio:4/3.6;box-shadow:0 40px 70px -40px rgba(18,28,95,.55)}
+.h-photo .cadre img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.h-photo .pastille{position:absolute;left:-22px;bottom:26px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 20px 40px -20px rgba(18,28,95,.45);max-width:230px;animation:flotte 6s ease-in-out infinite}
+.h-photo .pastille b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:20px;color:var(--nuit);line-height:1.1}
+.h-photo .pastille small{font-size:12.5px;color:var(--gris)}
+.h-photo .rond{position:absolute;right:-14px;top:-14px;width:86px;height:86px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;box-shadow:0 14px 30px -12px rgba(212,80,42,.9);animation:tourne 18s linear infinite}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.h-photo .rond span{animation:tourne 18s linear infinite reverse;display:block}
+
+/* ---------- VOUS ÊTES ---------- */
+.portes-sec{background:#fff;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+.portes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.porte{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--creme);border:1px solid var(--ligne);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;text-align:left}
+.porte:hover{transform:translateY(-8px);box-shadow:0 30px 50px -30px rgba(18,28,95,.5);border-color:transparent}
+.porte .ph{height:150px;background:linear-gradient(150deg,#3434c8,#121c5f) center/cover;position:relative;overflow:hidden}
+.porte .ph:after{content:"";position:absolute;inset:0;background-image:inherit;background-size:cover;background-position:inherit;transition:transform .8s var(--ease)}
+.porte:hover .ph:after{transform:scale(1.08)}
+.porte .ic{position:absolute;left:16px;top:128px;z-index:2;width:46px;height:46px;border-radius:14px;background:var(--orange);display:grid;place-items:center;box-shadow:0 10px 20px -8px rgba(212,80,42,.8)}
+.porte .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.porte .c{padding:34px 18px 20px;display:flex;flex-direction:column;flex:1}
+.porte small{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.porte b{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:23px;line-height:1.05;color:var(--nuit);margin:6px 0 8px}
+.porte p{font-size:14.5px;color:var(--gris);flex:1}
+.porte .go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--orange)}
+.porte .go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.porte:hover .go svg{transform:translateX(5px)}
+.autre{margin-top:22px;text-align:center;font-size:15px;color:var(--gris)}
+.autre a{color:var(--orange);font-weight:800;border-bottom:2px solid rgba(212,80,42,.35)}
+
+/* ---------- QUI SOMMES-NOUS ---------- */
+.qui{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.qui .photo{position:relative;border-radius:120px 30px 30px 30px;overflow:hidden;aspect-ratio:4/4.4;box-shadow:0 40px 70px -40px rgba(18,28,95,.55)}
+.qui .photo img{width:100%;height:100%;object-fit:cover}
+.qui h2{font-size:42px;margin:10px 0 14px}
+.qui p{font-size:16.5px;color:var(--gris);margin-bottom:12px}
+.valeurs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.val{background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:16px;transition:transform .3s var(--ease),box-shadow .3s}
+.val:hover{transform:translateY(-4px);box-shadow:0 20px 34px -24px rgba(18,28,95,.5)}
+.val svg{width:28px;height:28px;stroke:var(--orange);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.val b{display:block;font-size:16px;color:var(--nuit);margin:8px 0 2px}
+.val small{font-size:13.5px;color:var(--gris);line-height:1.45;display:block}
+
+/* ---------- MÉTHODE ---------- */
+.methode-sec{background:var(--nuit);color:#fff;overflow:hidden}
+.methode-sec:before{content:"";position:absolute;left:-160px;bottom:-200px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(212,80,42,.35),transparent 65%)}
+.methode-sec .d{color:#fff}
+.methode-sec .sec-t p{color:rgba(255,255,255,.75)}
+.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+.etape{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px;transition:background .3s,transform .3s var(--ease)}
+.etape:hover{background:rgba(255,255,255,.12);transform:translateY(-4px)}
+.etape .n{font-family:'Anton',Impact,sans-serif;font-size:54px;line-height:1;color:var(--orange-clair);opacity:.9}
+.etape b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;margin:8px 0 6px}
+.etape p{font-size:15px;color:rgba(255,255,255,.78)}
+.fleche{position:absolute;top:50%;right:-15px;width:14px;height:14px;border-top:3px solid var(--orange-clair);border-right:3px solid var(--orange-clair);transform:translateY(-50%) rotate(45deg);z-index:2}
+.st{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-radius:20px;padding:18px 22px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25)}
+.st p{font-size:15.5px;color:rgba(255,255,255,.85);max-width:600px}
+.st p b{color:#fff}
+.st .btn{background:#fff;color:var(--nuit)}
+
+/* ---------- PARTENAIRES ---------- */
+.partenaires{padding:34px 0;background:var(--sable)}
+.partenaires .tit{text-align:center;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);margin-bottom:14px}
+.defile{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.piste{display:flex;width:max-content;gap:16px;animation:defile 26s linear infinite}
+.piste span{white-space:nowrap;font-weight:800;font-size:16px;color:var(--nuit);background:#fff;border:1px solid var(--ligne);border-radius:999px;padding:10px 20px}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* ---------- ÉQUIPE ---------- */
+.eq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.eq{background:#fff;border:1px solid var(--ligne);border-radius:20px;padding:20px;transition:transform .3s var(--ease),box-shadow .3s}
+.eq:hover{transform:translateY(-5px);box-shadow:0 24px 40px -28px rgba(18,28,95,.5)}
+.eq .ic{width:44px;height:44px;border-radius:14px;background:#fdebe4;display:grid;place-items:center}
+.eq svg{width:24px;height:24px;stroke:var(--orange);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eq b{display:block;font-size:16px;color:var(--nuit);margin:12px 0 4px}
+.eq p{font-size:14px;color:var(--gris)}
+.fondateur{margin-top:16px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;background:#fff;border:1px solid var(--ligne);border-radius:24px;padding:18px 24px 18px 18px}
+.fondateur .pp{width:120px;height:120px;border-radius:20px;background:var(--nuit) center/cover}
+.fondateur b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:24px;color:var(--nuit);margin-bottom:4px}
+.fondateur p{font-size:15px;color:var(--gris)}
+
+/* ---------- CONTACT ---------- */
+.contact-sec{padding:0 0 70px}
+.contact{border-radius:30px;padding:44px;background:linear-gradient(115deg,var(--orange),#b8401d);color:#fff;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;box-shadow:0 40px 70px -40px rgba(212,80,42,.9);overflow:hidden;position:relative}
+.contact:after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;border:40px solid rgba(255,255,255,.08)}
+.contact h2{font-size:42px;color:#fff;margin-bottom:10px}
+.contact p{font-size:16.5px;color:rgba(255,255,255,.9)}
+.contact .ctas{justify-content:flex-end;position:relative;z-index:2;margin-top:0}
+.contact .b-blanc{background:#fff;color:var(--nuit)}
+.contact .b-transp{border:2px solid rgba(255,255,255,.8);color:#fff}
+
+/* ---------- apparitions au défilement ---------- */
+.rv{opacity:0;transform:translateY(26px)}
+.rv.vu{animation:monte .8s var(--ease) forwards}
+@keyframes monte{to{opacity:1;transform:none}}
+#mesure{position:fixed;left:12px;bottom:12px;z-index:99;background:var(--nuit);color:#fff;font:700 13px/1.3 Arial,sans-serif;padding:8px 12px;border-radius:10px;display:none}
+
+/* ============ MOBILE ============ */
+@media (max-width:979px){
+  .w{width:auto;margin:0 18px}
+  .sec{padding:50px 0}
+  .h-grid,.qui,.contact{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero{padding:34px 0 46px}
+  .hero h1{font-size:40px}
+  .hero .lead{font-size:16.5px}
+  .h-photo .pastille{left:10px;bottom:12px}
+  .h-photo .rond{right:8px;top:-12px;width:74px;height:74px;font-size:10px}
+  .sec-t h2,.qui h2,.contact h2{font-size:34px}
+  .qui h2{font-size:30px}
+  h1,h2{overflow-wrap:break-word}
+  .portes{grid-template-columns:1fr 1fr;gap:10px}
+  .porte .ph{height:110px}
+  .porte .ic{top:88px;width:40px;height:40px}
+  .porte b{font-size:19px}
+  .porte p{font-size:13.5px}
+  .porte .c{padding:30px 14px 16px}
+  .valeurs,.etapes{grid-template-columns:1fr}
+  .fleche{display:none}
+  .eq-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .fondateur{grid-template-columns:1fr;text-align:left;padding:20px}
+  .fondateur .pp{width:100%;height:200px}
+  .contact{padding:28px 22px}
+  .contact .ctas{justify-content:flex-start}
+  .btn{padding:14px 20px}
+}
+@media (max-width:420px){.portes{grid-template-columns:1fr}.porte{flex-direction:row}.porte .ph{width:104px;height:auto;flex:none}.porte .ic{top:auto;bottom:12px;left:12px;width:34px;height:34px;border-radius:11px}.porte .ic svg{width:19px;height:19px}.porte .c{padding:14px 14px 14px 16px}.porte p{font-size:13px}.porte .go{margin-top:8px}.valeurs{grid-template-columns:1fr;gap:8px}.val{display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:center;padding:12px 14px}.val svg{grid-row:1/3}.val b{margin:0;font-size:15px}.val small{font-size:13px}.val{padding:12px}.val small{font-size:12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ===== variante couleurs SIF + filigrane logo ===== */
+:root{--creme:#f2f4fc;--sable:#e6e9f8;--ligne:#dde1f2;--texte:#1b2366;--gris:#4e5583}
+.hero{background:radial-gradient(700px 500px at 85% 10%,rgba(52,52,200,.55),transparent 65%),linear-gradient(160deg,#0b1145,#121c5f 60%,#1f2690);color:#fff}
+.hero:before{background:radial-gradient(circle,rgba(212,80,42,.25),transparent 65%)}
+.hero .d{color:#fff}
+.hero .lead{color:rgba(255,255,255,.82)}
+.hero .b-ligne{border-color:rgba(255,255,255,.85);color:#fff}
+.hero .b-ligne:hover{background:#fff;color:var(--nuit)}
+.hero .rassure{color:rgba(255,255,255,.8)}
+.hero .rassure i{background:rgba(255,255,255,.15)}
+.hero .rassure i:after{border-color:#7ee29a}
+.filigrane{position:absolute;left:50%;top:50%;width:760px;max-width:120%;transform:translate(-62%,-50%) rotate(-8deg);opacity:.07;pointer-events:none;z-index:0;filter:grayscale(1) brightness(2.2)}
+.hero .h-grid{z-index:1}
+.portes-sec{background:#fff}
+.porte{background:var(--creme)}
+.qui-sec{background:var(--creme);overflow:hidden}
+.filigrane2{position:absolute;right:-120px;bottom:-80px;width:460px;opacity:.05;pointer-events:none;transform:rotate(12deg)}
+.contact{background:linear-gradient(115deg,#121c5f,#3434c8)}
+.contact .b-blanc{background:var(--orange);color:#fff}
+@media (max-width:979px){.filigrane{width:520px;transform:translate(-50%,-62%) rotate(-8deg)}}
+
+/* portes sobres : icône + titre, sans photo */
+.portes{grid-template-columns:repeat(5,1fr);gap:12px}
+.porte{height:auto;min-height:170px;background:#fff;border:1.5px solid var(--ligne);padding:20px 18px;justify-content:space-between;gap:18px}
+.porte:hover{background:var(--nuit);border-color:var(--nuit);box-shadow:0 26px 44px -28px rgba(18,28,95,.7)}
+.porte .ic{position:static;width:46px;height:46px;border-radius:14px;background:#eef0fb;box-shadow:none;transition:background .3s}
+.porte .ic svg{stroke:var(--nuit);transition:stroke .3s}
+.porte:hover .ic{background:var(--orange)}.porte:hover .ic svg{stroke:#fff}
+.porte .c{position:static;padding:0;flex:none}
+.porte b{color:var(--nuit);font-size:21px;margin:0;transition:color .3s}
+.porte:hover b{color:#fff}
+.porte .go{color:var(--orange);margin-top:10px}
+.porte:hover .go{color:var(--orange-clair)}
+@media (max-width:979px){.portes{grid-template-columns:1fr 1fr;gap:10px}.porte{min-height:140px;padding:16px 14px}.porte .ic{width:40px;height:40px}.porte b{font-size:18px}.porte:last-child{grid-column:1/-1}}
+@media (max-width:420px){.porte{flex-direction:column}.porte .ic{position:static;width:38px;height:38px;border-radius:12px}.porte .c{padding:0}.porte b{font-size:17px}}
+
+/* illustration « plusieurs expertises » (sans photo) */
+.illu{position:relative;aspect-ratio:1/1;border-radius:120px 30px 30px 30px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#3434c8 0%,#1f2690 38%,#121c5f 72%,#0b1145 100%);box-shadow:0 40px 70px -40px rgba(18,28,95,.6)}
+.illu:before{content:"";position:absolute;inset:0;background:radial-gradient(260px 200px at 85% 90%,rgba(212,80,42,.45),transparent 70%)}
+.anneau{position:absolute;left:50%;top:50%;border-radius:50%;border:2px dashed rgba(255,255,255,.28);transform:translate(-50%,-50%);animation:orbite 40s linear infinite}
+.anneau.a1{width:62%;height:62%}
+.anneau.a2{width:88%;height:88%;border-color:rgba(255,138,99,.35);animation-duration:60s;animation-direction:reverse}
+@keyframes orbite{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.coeur{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(255,255,255,.08),0 0 0 26px rgba(255,255,255,.04)}
+.coeur img{width:72%;height:72%;object-fit:contain;background:var(--nuit);border-radius:50%;padding:10%}
+.bulle{position:absolute;display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--nuit);font-weight:800;font-size:14px;padding:8px 14px 8px 8px;border-radius:999px;box-shadow:0 14px 28px -14px rgba(0,0,0,.6);animation:flotte 6s ease-in-out infinite}
+.bulle i{width:32px;height:32px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+.bulle svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bulle.b1{left:8%;top:14%}
+.bulle.b2{right:7%;top:24%;animation-delay:-1.5s}
+.bulle.b3{left:10%;bottom:20%;animation-delay:-3s}
+.bulle.b4{right:9%;bottom:11%;animation-delay:-4.5s}
+@media (max-width:979px){.illu{aspect-ratio:1/.85}.bulle{font-size:12.5px;padding:6px 11px 6px 6px}.bulle i{width:26px;height:26px}.bulle svg{width:15px;height:15px}.coeur{width:26%}}
+
+/* bas de page : photo de la médaille en fond */
+.contact-sec{padding:110px 0;background:linear-gradient(90deg,rgba(11,17,69,.94) 0%,rgba(18,28,95,.8) 45%,rgba(18,28,95,.25) 100%),url("https://static.wixstatic.com/media/08267c_4f18a849bd74490d97478b932d85af52~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85/medaille.jpg") center/cover,#121c5f}
+.contact{background:none;box-shadow:none;padding:0 4px;grid-template-columns:1fr auto;overflow:visible}
+.contact:after{display:none}
+.contact h2{font-size:48px}
+.contact .ctas{justify-content:flex-start}
+@media (max-width:979px){.contact-sec{padding:70px 0;background:linear-gradient(180deg,rgba(11,17,69,.55) 0%,rgba(11,17,69,.92) 70%),url("https://static.wixstatic.com/media/08267c_4f18a849bd74490d97478b932d85af52~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85/medaille.jpg") center/cover,#121c5f}.contact{grid-template-columns:1fr;padding:0}.contact h2{font-size:34px}}
+
+/* haut de page : photo de la remise de médaille en Namibie en fond, mise en page conservée */
+.hero .fond{position:absolute;inset:-3%;background:url("__NAMIBIE__") center/cover;animation:kb 26s ease-in-out infinite alternate}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,17,69,.92) 0%,rgba(18,28,95,.78) 50%,rgba(18,28,95,.55) 100%)}
+.hero:before{display:none}
+.hero .h-grid{z-index:2}
+.contact-sec{background:radial-gradient(600px 300px at 90% 100%,rgba(212,80,42,.35),transparent 70%),linear-gradient(160deg,#0b1145,#121c5f 60%,#1f2690)}
+@media (max-width:979px){.hero .voile{background:linear-gradient(180deg,rgba(11,17,69,.75) 0%,rgba(18,28,95,.88) 60%,rgba(18,28,95,.95) 100%)}.hero .fond{animation:none;inset:0}.contact-sec{background:linear-gradient(160deg,#0b1145,#121c5f 60%,#1f2690)}}
+
+/* transitions entre les pages */
+body{animation:entreePage .7s var(--ease) both}
+@keyframes entreePage{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+body.sortie{opacity:0;transform:translateY(-12px);transition:opacity .3s ease,transform .3s ease}
+@media (prefers-reduced-motion:reduce){body{animation:none}body.sortie{transition:none}}
+
+/* ===== page Entreprises (nouveau style) ===== */
+.e-hero{min-height:520px;display:flex;align-items:center;padding:80px 0}
+.e-hero .w{position:relative;z-index:2}
+.e-hero h1{font-size:64px;max-width:700px}
+.hero .e-fond{background:url("/assets/m/44ec1102d537.jpg") center/cover}
+.e-hero .voile{background:linear-gradient(90deg,rgba(11,17,69,.94) 0%,rgba(18,28,95,.75) 45%,rgba(18,28,95,.2) 100%)}
+.mots{background:var(--orange);overflow:hidden;padding:14px 0}
+.mots-piste{display:flex;gap:26px;width:max-content;animation:defile 22s linear infinite;align-items:center}
+.mots span{font-family:'Anton',Impact,sans-serif;font-size:26px;text-transform:uppercase;color:#fff;white-space:nowrap}
+.mots i{color:var(--nuit);font-style:normal;font-size:18px}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.theme{position:relative;display:block;height:360px;border-radius:26px;overflow:hidden;background:var(--nuit);box-shadow:0 30px 60px -36px rgba(18,28,95,.7)}
+.th-vis{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .9s var(--ease)}
+.theme:hover .th-vis{transform:scale(1.07)}
+.theme:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(7,11,51,.85))}
+.th-txt{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;color:#fff}
+.th-txt b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:32px;line-height:1}
+.th-txt small{font-size:15px;opacity:.85}
+.th-illu{background:radial-gradient(circle at 30% 30%,#3434c8,#121c5f 70%)}
+.i-stress .pouls{position:absolute;left:8%;top:22%;width:84%;fill:none;stroke:var(--orange-clair);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:trace 3.2s ease-in-out infinite}
+@keyframes trace{0%{stroke-dashoffset:420}55%,100%{stroke-dashoffset:0}}
+.i-stress .halo{position:absolute;left:50%;top:38%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:2px solid rgba(255,138,99,.35);animation:respire 4s ease-in-out infinite}
+@keyframes respire{0%,100%{transform:scale(.8);opacity:.4}50%{transform:scale(1.15);opacity:1}}
+.i-com{background:radial-gradient(circle at 70% 30%,#d4502a,#121c5f 70%)}
+.i-com span{position:absolute;border-radius:24px;background:#fff}
+.i-com span:after{content:"";position:absolute;bottom:-12px;width:0;height:0;border:12px solid transparent}
+.bulle-a{left:12%;top:16%;width:46%;height:60px;opacity:.95;animation:flotte 5s ease-in-out infinite}
+.bulle-a:after{left:22px;border-top-color:#fff!important;border-bottom:0!important}
+.bulle-b{right:12%;top:38%;width:40%;height:52px;background:var(--orange-clair)!important;animation:flotte 5s ease-in-out infinite -1.6s}
+.bulle-b:after{right:22px;border-top-color:var(--orange-clair)!important;border-bottom:0!important}
+.bulle-c{left:20%;top:58%;width:30%;height:40px;opacity:.6;animation:flotte 5s ease-in-out infinite -3.2s}
+.formats-sec{background:#fff;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+.fmts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fmt{border-radius:22px;padding:26px 22px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s var(--ease)}
+.fmt:hover{transform:translateY(-6px)}
+.fmt small{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.fmt b{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;line-height:1.02}
+.f1{background:#e9ecfb;color:var(--nuit)}.f1 small{color:var(--orange)}
+.f2{background:#c9cff6;color:var(--nuit)}.f2 small{color:var(--orange)}
+.f3{background:#3434c8;color:#fff}.f3 small{color:var(--orange-clair)}
+.f4{background:#121c5f;color:#fff}.f4 small{color:var(--orange-clair)}
+.auth{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.auth-ph{aspect-ratio:4/4.2;border-radius:120px 30px 30px 30px;background:#121c5f center/cover;box-shadow:0 40px 70px -40px rgba(18,28,95,.6)}
+.auth-txt h2{font-size:44px;margin:10px 0 12px}
+.auth-txt p{font-size:17px;color:var(--gris);margin-bottom:20px}
+.b-ligne-b{border:2px solid var(--nuit);color:var(--nuit)}.b-ligne-b:hover{background:var(--nuit);color:#fff}
+@media (max-width:979px){.e-hero{min-height:0;padding:60px 0}.e-hero h1{font-size:40px}.e-hero .voile{background:linear-gradient(180deg,rgba(11,17,69,.55),rgba(11,17,69,.92))}.mots span{font-size:20px}.themes,.fmts,.auth{grid-template-columns:1fr;gap:12px}.fmts{grid-template-columns:1fr 1fr}.theme{height:240px}.fmt{min-height:120px;padding:18px}.fmt b{font-size:20px}.auth-txt h2{font-size:32px}.auth-ph{aspect-ratio:4/3.4;background-position:center}}
+
+/* illustration cohésion : 4 personnes qui tournent ensemble autour d'un centre */
+.i-coh{background:radial-gradient(circle at 50% 40%,#3434c8,#121c5f 70%)}
+.i-coh .orbite{position:absolute;left:50%;top:40%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;border:2px dashed rgba(255,255,255,.3);animation:tourne 14s linear infinite}
+.i-coh .orbite i{position:absolute;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+.i-coh .orbite i:nth-child(1){left:50%;top:-17px;margin-left:-17px;background:var(--orange-clair)}
+.i-coh .orbite i:nth-child(2){right:-17px;top:50%;margin-top:-17px}
+.i-coh .orbite i:nth-child(3){left:50%;bottom:-17px;margin-left:-17px;background:var(--orange-clair)}
+.i-coh .orbite i:nth-child(4){left:-17px;top:50%;margin-top:-17px}
+.i-coh .centre{position:absolute;left:50%;top:40%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--orange);animation:respire 4s ease-in-out infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+
+/* ligne de conduite */
+.ligne{background:#fff;border-bottom:1px solid var(--ligne)}
+.ligne .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;padding:16px 0}
+.ligne button,.ligne a{font-weight:800;font-size:14.5px;color:var(--nuit);padding:4px 2px;border-bottom:2px solid transparent;transition:color .25s,border-color .25s}
+.ligne button:hover,.ligne a:hover{color:var(--orange);border-color:var(--orange)}
+.ligne i{color:var(--orange);font-style:normal;font-weight:800}
+/* formats : détail au survol ou au toucher */
+.fmt{position:relative;overflow:hidden;text-align:left;cursor:pointer;padding:0}
+.fmt .fa,.fmt .fb{position:absolute;inset:0;padding:24px 22px;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .35s ease,transform .35s var(--ease)}
+.fmt .fb{opacity:0;transform:translateY(12px);background:inherit;justify-content:flex-start;gap:8px}
+.fmt .fb b{font-size:20px}
+.fmt .fb span{font-size:14.5px;line-height:1.4;opacity:.9}
+.fmt .fb a{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
+.f3 .fb a,.f4 .fb a{color:var(--orange-clair)}
+.fmt .fb a svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fmt .plus{position:absolute;right:16px;top:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:rgba(18,28,95,.1)}
+.f3 .plus,.f4 .plus{background:rgba(255,255,255,.18)}
+.fmt.on .fa{opacity:0;transform:translateY(-12px)}.fmt.on .fb{opacity:1;transform:none}
+@media (hover:hover){.fmt:hover .fa{opacity:0;transform:translateY(-12px)}.fmt:hover .fb{opacity:1;transform:none}}
+.fmt{min-height:170px}
+@media (max-width:979px){.ligne .w{gap:2px 10px;padding:12px 0}.ligne button,.ligne a{font-size:13px}.fmt{min-height:150px}.fmt .fa,.fmt .fb{padding:16px}.fmt .fb b{font-size:16px}.fmt .fb span{font-size:13px}}
+
+/* vidéo en fond du haut de page */
+.e-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.e-hero .voile{z-index:1}
+/* golf */
+.golf-sec{padding:70px 0;background:#fff;border-top:1px solid var(--ligne)}
+.golf{display:grid;grid-template-columns:1fr 1.15fr .75fr;gap:16px;align-items:stretch}
+.golf-txt{align-self:center}
+.golf-txt h2{font-size:38px;margin:10px 0 10px}
+.golf-txt p{font-size:16px;color:var(--gris)}
+.golf-ph{border-radius:24px;background:#121c5f center/cover;min-height:300px;box-shadow:0 30px 60px -36px rgba(18,28,95,.6);transition:transform .5s var(--ease)}
+.golf-ph:hover{transform:translateY(-6px)}
+.g-b{background-position:center}
+@media (max-width:979px){.golf{grid-template-columns:1fr 1fr;gap:10px}.golf-txt{grid-column:1/-1}.golf-txt h2{font-size:30px}.golf-ph{min-height:220px}}
+.auth-ph{position:relative;overflow:hidden}.auth-ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* en-tête compact */
+.e-hero{min-height:260px!important;padding:26px 0 28px!important}.e-hero .asso{justify-self:start}.e-hero h1{font-size:44px!important;margin:10px 0 8px!important;line-height:1}.e-hero .lead{font-size:16px!important;margin-bottom:0}.e-hero .asso{padding:5px 12px;font-size:12px}.e-hero .w{display:grid;grid-template-columns:1fr auto;column-gap:30px;align-items:end}.e-hero .w>*{grid-column:1}.e-hero .w>a.btn,.e-hero .w>.ctas{grid-column:2;grid-row:1/span 3;align-self:center}@media (max-width:979px){.e-hero{padding:18px 0 20px!important}.e-hero h1{font-size:30px!important}.e-hero .lead{font-size:14.5px!important}.e-hero .w{grid-template-columns:1fr}.e-hero .w>a.btn,.e-hero .w>.ctas{grid-column:1;grid-row:auto;margin-top:12px;justify-self:start}}
+</style>
+<meta name="description" content="Team building sportif à Lyon : cohésion, gestion du stress, communication. Demi-journée, journée ou week-end immersion, sur devis.">
+<link rel="canonical" href="https://sportimpactformation.com/entreprises">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Sport Impact Formation"><meta property="og:title" content="Team building sportif à Lyon | Sport Impact Formation"><meta property="og:description" content="Team building sportif à Lyon : cohésion, gestion du stress, communication. Demi-journée, journée ou week-end immersion, sur devis."><meta property="og:url" content="https://sportimpactformation.com/entreprises"><meta property="og:image" content="https://sportimpactformation.com/assets/m/8ecd70cd9c1e.jpg">
+<link rel="icon" href="/assets/m/19b1d9d746b3.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/anim.css">
+<link rel="stylesheet" href="/assets/mobile.css">
+
+</head>
+<body>
+<header class="sif-top"><div class="in"><a class="sif-logo" href="/" aria-label="Sport Impact Formation, accueil"><img src="/assets/m/19b1d9d746b3.png" alt="Logo Sport Impact Formation" width="70" height="42"><span>Sport Impact<br>Formation</span></a><nav class="sif-nav" aria-label="Menu principal"><a href="/entreprises" aria-current="page">Entreprises</a><a href="/formation">Formation</a><a href="/insertion">Insertion</a><div class="sif-sub"><button type="button" aria-expanded="false">Coachings <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><ul><li><a href="/coachings">Tous les coachings</a></li><li><a href="/athletisme">Athlétisme</a></li><li><a href="/boxe">Boxe anglaise</a></li></ul></div><a href="/fondateur">Le fondateur</a><a href="/faq">FAQ</a><a href="/contact">Contact</a><a class="sif-cta-m" href="/contact">Nous contacter</a></nav><a class="sif-cta" href="/contact">Nous contacter</a><button class="sif-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button></div></header>
+
+<!-- ================= HAUT ================= -->
+<section class="hero e-hero"><span class="fond e-fond"></span><video class="e-vid" autoplay muted loop playsinline preload="auto" src="/assets/m/a0bbf2c898d6.mp4" poster="/assets/m/e856fba6c5de.jpg"></video><span class="voile"></span><div class="w">
+  <span class="asso rv">Association SIF · Team building Lyon</span>
+  <h1 class="d rv">Le terrain comme <span class="or">salle de formation</span></h1>
+  <p class="lead rv">Team building sportif et cohésion d'équipe, pour tous les niveaux.</p>
+  <div class="ctas rv"><a class="btn b-orange" data-page="contact" data-profil="entreprise">Demander un devis <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+
+<!-- ================= MOTS-CLÉS ================= -->
+<div class="mots"><div class="mots-piste"><span>Mets tes excuses KO</span><i>✦</i><span>Cohésion</span><i>✦</i><span>Dépasse tes limites</span><i>✦</i><span>Engagement</span><i>✦</i><span>Confiance</span><i>✦</i><span>Mets tes excuses KO</span><i>✦</i><span>Cohésion</span><i>✦</i><span>Dépasse tes limites</span><i>✦</i><span>Engagement</span><i>✦</i><span>Confiance</span><i>✦</i></div></div>
+
+<nav class="ligne" aria-label="Sur cette page"><div class="w"><button data-ancre="travail">Ce qu'on travaille</button><i>·</i><button data-ancre="formats">Formats</button><i>·</i><button data-ancre="terrain">Sur le terrain</button><i>·</i><button data-ancre="confiance">Ils nous font confiance</button><i>·</i><a data-page="contact" data-profil="entreprise">Contact</a></div></nav>
+
+<!-- ================= THÉMATIQUES ================= -->
+<section class="sec" id="travail"><div class="w">
+  <div class="sec-t rv"><span class="eyebrow">Ce qu'on travaille</span><h2 class="d">Vos équipes, <span class="or">en mouvement</span></h2></div>
+  <div class="themes">
+    <a class="theme rv" data-page="contact" data-profil="entreprise"><span class="th-vis th-illu i-coh"><span class="orbite"><i></i><i></i><i></i><i></i></span><span class="centre"></span></span><span class="th-txt"><b>Cohésion</b><small>Jouer collectif</small></span></a>
+    <a class="theme rv" data-page="contact" data-profil="entreprise"><span class="th-vis th-illu i-stress"><svg viewBox="0 0 200 120" class="pouls"><path d="M0 70 H55 L68 40 L82 100 L98 20 L112 85 L124 70 H200"/></svg><span class="halo"></span></span><span class="th-txt"><b>Gestion du stress</b><small>Respirer, se réguler</small></span></a>
+    <a class="theme rv" data-page="contact" data-profil="entreprise"><span class="th-vis th-illu i-com"><span class="bulle-a"></span><span class="bulle-b"></span><span class="bulle-c"></span></span><span class="th-txt"><b>Communication</b><small>Écouter, se comprendre</small></span></a>
+  </div>
+</div></section>
+
+<!-- ================= FORMATS ================= -->
+<section class="sec formats-sec" id="formats"><div class="w">
+  <div class="sec-t rv"><span class="eyebrow">Formats</span><h2 class="d">À votre <span class="or">rythme</span></h2></div>
+  <div class="fmts">
+    <button class="fmt f1 rv"><span class="fa"><small>2 h</small><b>Session dynamique</b><span class="plus">+</span></span><span class="fb"><b>Session dynamique</b><span>Mobilisation physique et jeu collectif.</span><a data-page="contact" data-profil="entreprise">Sur devis <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span></button>
+    <button class="fmt f2 rv"><span class="fa"><small>½ journée</small><b>Défis d'équipe</b><span class="plus">+</span></span><span class="fb"><b>Défis d'équipe</b><span>Défis par équipe et temps de régulation.</span><a data-page="contact" data-profil="entreprise">Sur devis <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span></button>
+    <button class="fmt f3 rv"><span class="fa"><small>1 journée</small><b>Immersion complète</b><span class="plus">+</span></span><span class="fb"><b>Immersion complète</b><span>Ateliers, feedback et transfert au travail.</span><a data-page="contact" data-profil="entreprise">Sur devis <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span></button>
+    <button class="fmt f4 rv"><span class="fa"><small>2 jours</small><b>Week-end immersion</b><span class="plus">+</span></span><span class="fb"><b>Week-end immersion</b><span>Sport, objectif collectif et enjeux pro.</span><a data-page="contact" data-profil="entreprise">Sur devis <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span></button>
+  </div>
+</div></section>
+
+<!-- ================= SIFEDINE ================= -->
+<section class="sec auth-sec" id="terrain"><div class="w auth">
+  <div class="auth-ph rv"><video autoplay muted loop playsinline preload="auto" poster="/assets/m/75194c8b7414.jpg" src="/assets/m/16560d973196.mp4"></video></div>
+  <div class="auth-txt">
+    <span class="eyebrow rv">Sur le terrain</span>
+    <h2 class="d rv">Pas besoin d'être sportif. <span class="or">Juste d'avoir envie.</span></h2>
+    <a class="btn b-ligne-b rv" data-page="contact" data-profil="entreprise">Demander un devis <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</div></section>
+
+<!-- ================= GOLF ================= -->
+
+
+<!-- ================= PARTENAIRES ================= -->
+<section class="partenaires" id="confiance"><div class="tit rv">Ils nous font confiance</div><div class="defile"><div class="piste" id="piste"></div></div></section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact-sec"><div class="w"><div class="contact rv">
+  <div><h2 class="d">On en parle ?</h2><p>Un devis sur mesure, sans engagement.</p></div>
+  <div class="ctas"><a class="btn b-blanc" data-page="contact" data-profil="entreprise">Demander un devis <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></div></section>
+
+<div id="mesure"></div>
+
+<script>
+/* =========================================================
+   RÉGLAGES — modifiez seulement les valeurs entre guillemets
+   ========================================================= */
+var CONFIG = {
+  site: '',
+  pages: {            /* adresse de chaque page Wix */
+    entreprises: '/entreprises',
+    formation:   '/formation',
+    insertion:   '/insertion',
+    coaching:    '/coachings',
+    fondateur:   '/fondateur',
+    contact:     '/contact'
+  },
+  videoMethode: '',   /* lien de la vidéo « Méthode SIF » (Canva ou YouTube) */
+  partenaires: ['Valeo','Bosch','Human Business School','Campus des Métiers de l\'Enfance','SPODE','Golf Resort Club','MJC Vaulx-en-Velin','ASUL']
+};
+var LOGO='';
+var IMG={"terrain_adultes":"", "golf_groupe":"", "golf_drapeau":""};
+
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+
+/* images */
+$$('img[data-logo]').forEach(function(i){i.src=LOGO});
+$$('img[data-img]').forEach(function(i){if(IMG[i.dataset.img])i.src=IMG[i.dataset.img]});
+$$('[data-bg]').forEach(function(e){var u=IMG[e.dataset.bg];if(u)e.style.backgroundImage='url("'+u+'"), linear-gradient(150deg,#3434c8,#121c5f)'});
+/* partenaires */
+var pp=CONFIG.partenaires.map(function(n){return '<span>'+n+'</span>'}).join('');if($('#piste'))$('#piste').innerHTML=pp+pp;
+/* vidéo méthode */
+if($('#voirMethode'))$('#voirMethode').onclick=function(){if(CONFIG.videoMethode)window.open(CONFIG.videoMethode,'_blank','noopener');else ouvrirPage(lien('entreprises'))};
+if(!CONFIG.videoMethode&&$('#voirMethode'))$('#voirMethode').firstChild.textContent='Découvrir nos actions ';
+
+/* liens vers les pages Wix */
+function lien(p,profil){return (CONFIG.pages[p]||'/')+(profil?'?profil='+profil:'')}
+$$('a[data-page]').forEach(function(a){a.href=lien(a.dataset.page,a.dataset.profil);});
+var VELO=false;
+window.addEventListener('message',function(e){var d=e.data;if(d&&d.sifVelo)VELO=true});
+if(window.parent!==window){try{window.parent.postMessage({sifHello:1},'*')}catch(err){}}
+function chemin(u){return u.replace(/^https?:\/\/[^\/]+/,'')||'/'}
+function ouvrirPage(u){if(window.parent===window){location.href=u;return}
+  if(VELO){document.body.classList.add('sortie');setTimeout(function(){try{window.parent.postMessage({sifNav:chemin(u)},'*')}catch(err){}},300);setTimeout(function(){document.body.classList.remove('sortie')},1500)}else{location.href=u}}
+document.addEventListener('click',function(e){var a=e.target.closest('a[data-page]');if(!a)return;
+  if(window.parent===window||VELO){e.preventDefault();ouvrirPage(a.href)}},true);
+/* liens internes : la page Wix défile jusqu'à la partie demandée */
+function defiler(el){var y=Math.round(el.getBoundingClientRect().top+(window.pageYOffset||0));
+  if(window.parent!==window&&VELO){try{window.parent.postMessage({sifScroll:y},'*')}catch(err){}}
+  else{try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(err){}}}
+$$('[data-ancre]').forEach(function(b){b.onclick=function(){var c=document.getElementById(b.dataset.ancre);if(c)defiler(c)}});
+
+/* formats : ouvrir au toucher */
+$$('.fmt').forEach(function(f){f.addEventListener('click',function(e){if(e.target.closest('a'))return;var o=f.classList.contains('on');$$('.fmt').forEach(function(x){x.classList.remove('on')});if(!o)f.classList.add('on')})});
+/* apparitions au défilement */
+(function(){var els=$$('.rv');
+  function montrer(l){l.forEach(function(el,i){el.style.animationDelay=(Math.min(i,6)*90)+'ms';el.classList.add('vu')})}
+  if(!('IntersectionObserver' in window)){montrer(els);return}
+  var io=new IntersectionObserver(function(en){var v=[];en.forEach(function(e){if(e.isIntersecting){v.push(e.target);io.unobserve(e.target)}});montrer(v)},{threshold:.12});
+  els.forEach(function(el){io.observe(el)});
+  setTimeout(function(){montrer($$('.rv:not(.vu)'))},6000);})();
+
+/* repère de hauteur (fichier ouvert seul uniquement) */
+function maj(){if(window.self===window.top){var m=$('#mesure');m.style.display='none';m.textContent='Hauteur à régler dans Wix : '+Math.ceil(document.documentElement.scrollHeight)+' px (largeur '+document.documentElement.clientWidth+' px)'}}
+maj();window.addEventListener('load',maj);window.addEventListener('resize',maj);
+</script>
+<footer class="sif-pied"><div class="in"><div class="marque"><img src="/assets/m/19b1d9d746b3.png" alt="Logo Sport Impact Formation" width="90" height="54"><p>Association lyonnaise : le sport au service de l’humain et du collectif.</p><div class="res"><a href="tel:+33787030302" aria-label="Appeler"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><a href="mailto:sportimpactformation@gmail.com" aria-label="Écrire un e-mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a><a href="https://maps.app.goo.gl/?q=Lyon" aria-label="Localisation"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></a></div></div><div><b>Nos actions</b><a href="/entreprises">Entreprises</a><a href="/team-building">Team building</a><a href="/formation">Centres de formation</a><a href="/insertion">Insertion</a></div><div><b>Coachings</b><a href="/coachings">Tous les coachings</a><a href="/athletisme">Athlétisme</a><a href="/boxe">Boxe anglaise</a></div><div><b>L’association</b><a href="/fondateur">Le fondateur</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div></div><div class="bas"><span>© 2026 Sport Impact Formation. Tous droits réservés.</span><span><a href="/mentions-legales">Mentions légales</a></span></div></footer>
+<script src="/assets/site.js" defer></script><script src="/assets/anim.js" defer></script>
+</body>
+</html>

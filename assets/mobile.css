@@ -1,0 +1,50 @@
+/* SIF — lecture mobile épurée (≤ 700 px uniquement) */
+@media (max-width:700px){
+
+/* 1. Groupes de cartes → carrousels horizontaux qu'on fait glisser du pouce */
+.portes,.eq-grid,.themes,.fmts,.cartes,.cartes.deux,.formules,.courses,
+.offres4,.ins-axes,.etapes.large,.ins-media{
+  display:flex!important;grid-template-columns:none!important;
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  gap:12px!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;
+  padding:4px 18px 16px!important;scroll-padding-left:18px;scrollbar-width:none}
+.portes::-webkit-scrollbar,.eq-grid::-webkit-scrollbar,.themes::-webkit-scrollbar,.fmts::-webkit-scrollbar,
+.cartes::-webkit-scrollbar,.formules::-webkit-scrollbar,.courses::-webkit-scrollbar,.offres4::-webkit-scrollbar,
+.ins-axes::-webkit-scrollbar,.golf2::-webkit-scrollbar,.etapes::-webkit-scrollbar,.ins-media::-webkit-scrollbar{display:none}
+.portes>*,.eq-grid>*,.themes>*,.fmts>*,.cartes>*,.formules>*,.courses>*,
+.offres4>*,.ins-axes>*,.etapes.large>*,.ins-media>*{
+  flex:0 0 78%!important;max-width:78%;scroll-snap-align:start;margin:0!important;min-width:0}
+.ins-axes>*,.fmts>*,.etapes.large>*{flex-basis:62%!important;max-width:62%}
+/* les cartes hors écran n'attendent pas l'apparition au défilement */
+.portes .rv,.eq-grid .rv,.themes .rv,.fmts .rv,.cartes .rv,.formules .rv,.courses .rv,.offres4 .rv,
+.ins-axes .rv,.golf2 .rv,.etapes.large .rv,.ins-media .rv,
+.portes>*,.eq-grid>*,.themes>*,.fmts>*,.cartes>*,.formules>*,.courses>*,.offres4>*,.ins-axes>*,.etapes.large>*,.ins-media>*{
+  opacity:1!important;transform:none!important;filter:none!important}
+.etapes.large::before,.etapes.large::after{display:none!important}
+.theme{height:190px!important}
+.ins-media>*{height:210px}
+.ins-media video,.ins-media .photo,.ins-media img{height:100%!important;object-fit:cover}
+
+/* 2. On retire le décor et les textes secondaires */
+.illu,.qui-sec .illu,.fil,.ancres,nav.ligne,
+.sec-t p,.pg-titre p,.pg-titre.centre p,
+
+
+.e-hero .sous,.hero .h-sous,
+.sif-pied .in>div:not(.marque){display:none!important}
+.lead{font-size:15.5px!important;line-height:1.45!important}
+.pg-hero p,.hero p:not(.eyebrow){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.duo p,.appel p,.carte p,.porte p,.theme p,.off p,.course p,.formule p,.ax p,.fmt p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 3. Respiration plus courte entre les rubriques */
+.sec,.pg-sec{padding-top:46px!important;padding-bottom:46px!important}
+.sec-t,.pg-titre{margin-bottom:16px!important}
+.partenaires{padding-top:22px!important;padding-bottom:22px!important}
+
+/* 4. Pied de page compact : le menu suffit pour naviguer */
+.sif-pied .in{display:block!important;padding:30px 20px 14px!important;text-align:center}
+.sif-pied .marque img{height:44px!important;margin:0 auto 8px!important;display:block}
+.sif-pied .marque p{margin:0 auto 12px!important;font-size:13.5px}
+.sif-pied .res{justify-content:center}
+.sif-pied .bas{padding-top:10px!important;padding-bottom:18px!important;font-size:12.5px}
+}
