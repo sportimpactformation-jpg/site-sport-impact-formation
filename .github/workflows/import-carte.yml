@@ -1,0 +1,29 @@
+name: Import carte Canva des défis
+on:
+  push:
+    paths: ['.github/workflows/import-carte.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger
+        run: |
+          set -e
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null || true
+          mkdir -p assets/carte
+          curl -sfL 'https://export-download.canva.com/13LH4/DAGT9h13LH4/-1/0/0001-3843221566291010022.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261213%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261213T221127Z&X-Amz-Expires=4801&X-Amz-Signature=b97b76c0015d253d4b86df03f2371e502099076e72a112807bf417ccbf9817eb&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Sun%2C%2013%20Dec%202026%2023%3A31%3A28%20GMT' -o assets/carte/defis.jpg
+          curl -sfL 'https://export-download.canva.com/13LH4/DAGT9h13LH4/-1/0-5418355533957170335.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261213%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261213T025555Z&X-Amz-Expires=77531&X-Amz-Signature=6a0521cd685a4b3a9668d36eb03b2fb01ea66c607a8c4afc6aa535af6c923ca8&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Mon%2C%2014%20Dec%202026%2000%3A28%3A06%20GMT' -o /tmp/defis.mp4
+          ffmpeg -y -loglevel error -i /tmp/defis.mp4 -an -vf scale=720:-2 -c:v libx264 -preset veryfast -crf 26 -movflags +faststart assets/carte/defis.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 assets/carte/defis.mp4 > assets/carte/duree.txt
+          ls -la assets/carte; cat assets/carte/duree.txt
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git rm -q .github/workflows/import-carte.yml
+          git add -A
+          git commit -m "Carte Canva des défis ultra-runs (image et animation)"
+          git push
