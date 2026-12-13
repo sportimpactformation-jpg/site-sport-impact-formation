@@ -114,7 +114,7 @@ var API='https://api.github.com/repos/'+DEPOT+'/contents/';
 var $=function(id){return document.getElementById(id)};
 var cle=localStorage.getItem('sif-cle')||'';
 var courant=null, sha=null, mode='visuel', ecran='ordi', modifie=false, sel=null, plage=null, histo=[], pages=[], blobs={};
-var NOMS={'index.html':'Accueil','entreprises.html':'Entreprises','formation.html':'Formation','insertion.html':'Insertion','coachings.html':'Coachings','athletisme.html':'Athlétisme','boxe.html':'Boxe','team-building.html':'Team building','fondateur.html':'Le fondateur','faq.html':'FAQ','contact.html':'Contact','mentions-legales.html':'Mentions légales','404.html':'Page 404'};
+var NOMS={'index.html':'Page d\'arrivée · Le fondateur','accueil.html':'Accueil (présentation)','entreprises.html':'Entreprises','formation.html':'Formation','insertion.html':'Insertion','coachings.html':'Coachings','athletisme.html':'Athlétisme','boxe.html':'Boxe','team-building.html':'Team building','faq.html':'FAQ','contact.html':'Contact','mentions-legales.html':'Mentions légales','404.html':'Page 404'};
 var COULEURS=[['#121c5f','Bleu marine'],['#3434c8','Bleu'],['#d4502a','Orange'],['#fe6148','Orange clair'],['#ffffff','Blanc'],['#1a1a1a','Noir'],['#6b7280','Gris']];
 var VIS='<style id="sif-vis">@media (max-width:700px){.sif-ordi-seul{display:none!important}}@media (min-width:701px){.sif-mob-seul{display:none!important}}</style>';
 
@@ -137,7 +137,7 @@ function demarrer(){
     var s=$('fichier');s.innerHTML='';
     var g1=document.createElement('optgroup');g1.label='Pages';f.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=NOMS[p]||p;g1.appendChild(o)});s.appendChild(g1);
     if(a.length){var g2=document.createElement('optgroup');g2.label='Styles et scripts (mode Code)';a.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=p.replace('assets/','');g2.appendChild(o)});s.appendChild(g2)}
-    var dem=(location.hash.slice(1)||'index.html');s.value=f.indexOf(dem)>=0?dem:f[0];ouvrir(s.value);
+    var dem=(location.hash.slice(1)||'accueil.html');s.value=f.indexOf(dem)>=0?dem:f[0];ouvrir(s.value);
   }).catch(function(e){if(/401|403|Bad credentials/.test(e.message)){localStorage.removeItem('sif-cle');cle='';toast('Clé GitHub refusée : vérifie-la.',1);demarrer()}else toast(e.message,1)});
 }
 $('valider').onclick=function(){var v=$('cle').value.trim();if(!v)return;cle=v;localStorage.setItem('sif-cle',v);demarrer()};
