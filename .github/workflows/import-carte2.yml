@@ -1,0 +1,21 @@
+name: Import carte paysage
+on:
+  push:
+    paths: ['.github/workflows/import-carte2.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          curl -sfL 'https://export-download.canva.com/-yaQk/DAGde0-yaQk/-1/0/0001-1529497304386860788.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261214%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261214T000102Z&X-Amz-Expires=40715&X-Amz-Signature=47bae0764f82c3c96d3e93d8c46c1611685c020ea8c3681bce5d8da34c3d5fd3&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Mon%2C%2014%20Dec%202026%2011%3A19%3A37%20GMT' -o assets/carte/defis-paysage.jpg
+          ls -la assets/carte
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git rm -q .github/workflows/import-carte2.yml
+          git add -A
+          git commit -m "Carte paysage Canva des défis"
+          git push
