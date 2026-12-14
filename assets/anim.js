@@ -22,7 +22,7 @@
   var liens=document.querySelectorAll('[data-video]');if(!liens.length)return;
   var m=document.createElement('div');m.className='sif-modale';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
   m.innerHTML='<div class="boite"><button class="x" type="button" aria-label="Fermer">×</button><video controls playsinline></video><p class="leg"></p></div>';
-  document.body.appendChild(m);var v=m.querySelector('video'),l=m.querySelector('.leg');
+  document.documentElement.appendChild(m);var v=m.querySelector('video'),l=m.querySelector('.leg');
   function ferme(){m.classList.remove('ouv');v.pause();setTimeout(function(){v.removeAttribute('src');v.load()},300)}
   m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))ferme()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')ferme()});
