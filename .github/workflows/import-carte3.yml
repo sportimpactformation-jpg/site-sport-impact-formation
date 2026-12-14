@@ -1,0 +1,20 @@
+name: Import carte paysage v2
+on:
+  push:
+    paths: ['.github/workflows/import-carte3.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          curl -sfL 'https://export-download.canva.com/-yaQk/DAGde0-yaQk/-1/0/0001-3736261120725189214.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261213%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261213T101543Z&X-Amz-Expires=89472&X-Amz-Signature=e1995010f319275ae116efdf3f97eb3eba84ffca33237468a6a15716888e6318&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Mon%2C%2014%20Dec%202026%2011%3A06%3A55%20GMT' -o assets/carte/defis-paysage.jpg
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git rm -q .github/workflows/import-carte3.yml
+          git add -A
+          git commit -m "Carte paysage Canva des défis (Mozambique replacé)"
+          git push
